@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas!!</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center;
+         gap: 24px; padding: 24px; box-sizing: border-box; text-align: center;
+         background: #5b4822; color: #c8b80c; font-family: Georgia, serif; }
+  input, button { font: inherit; padding: 12px 16px; border-radius: 6px; border: 2px solid #ffd166; }
+  button { background: #934d38; color: #23395d; cursor: pointer; }
+  #gifts { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .gift { width: 220px; height: 220px; background: #e5556e; color: #fff; }
+  img, video { max-width: min(100%, 420px); border-radius: 8px; }
+  a { color: #1c5b28; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <h1>A gift for you!</h1>
+
+  <form id="lock">
+    <label for="pw">Enter the secret word</label><br><br>
+    <input id="pw" type="password" required>
+    <button>Unlock</button>
+    <p id="msg" role="status"></p>
+  </form>
+
+  <div id="gifts" hidden></div>
+
+<script>
+  // 1. CHANGE YOUR PASSWORD HERE
+  const PASSWORD = "JollyJeff";
+
+  // 2. PUT YOUR FILES IN THE SAME FOLDER AS THIS PAGE, THEN LIST THEIR NAMES
+  const FILES = ["3 o clock.jpg"];
+
+  const box = document.getElementById("gifts");
+  const gift = document.createElement("button");
+  gift.className = "gift";
+  gift.textContent = "🎁 Open your gift";
+  box.appendChild(gift);
+
+  gift.onclick = () => {
+    gift.remove();
+    FILES.forEach((name) => {
+      const type = name.split(".").pop().toLowerCase();
+      let item;
+      if (["jpg", "jpeg", "png", "gif", "webp"].includes(type)) {
+        item = document.createElement("img");
+        item.alt = name;
+      } else if (["mp4", "webm"].includes(type)) {
+        item = document.createElement("video");
+        item.controls = true;
+      } else if (["mp3", "wav", "m4a"].includes(type)) {
+        item = document.createElement("audio");
+        item.controls = true;
+      } else {
+        item = document.createElement("a");
+        item.textContent = "Open " + name;
+        item.target = "_blank";
+      }
+      item[item.tagName === "A" ? "href" : "src"] = encodeURIComponent(name);
+      box.appendChild(item);
+    });
+  };
+
+  document.getElementById("lock").onsubmit = (e) => {
+    e.preventDefault();
+    if (document.getElementById("pw").value === PASSWORD) {
+      e.target.hidden = true;
+      box.hidden = false;
+    } else {
+      document.getElementById("msg").textContent = "That's not it. Try again.";
+    }
+  };
+</script>
+</body>
+</html>
